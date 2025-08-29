@@ -1,0 +1,29 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/alpine
+{
+	"name": "Alpine",
+	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+	"image": "mcr.microsoft.com/devcontainers/base:alpine-3.20",
+	"workspaceFolder": "/workspace",
+	"remoteUser": "devuser",
+	"customizations": {
+		"vscode": {
+		"settings": {
+			"terminal.integrated.defaultProfile.linux": "bash",
+			"extensions": [
+			"ms-vscode.vscode-typescript-next",
+			"ms-python.python",
+			"ms-dotnettools.csharp",
+			"dbaeumer.vscode-eslint",
+			"Github.copilot",
+			"GitHub.copilot-chat"
+			]
+		}
+		}
+	},
+	"mounts": [
+		"source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+		"source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+	],
+	"postCreateCommand": "echo '✅ Dev container ready for testing.'"
+}
